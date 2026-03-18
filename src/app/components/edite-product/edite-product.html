@@ -1,0 +1,38 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="width: 400px; border-radius: 10px;">
+    <h3 class="text-center mb-4">Edit Product</h3>
+
+    <form [formGroup]="myForm" (ngSubmit)="submit()">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" placeholder="Enter product name" formControlName="name">
+        <div class="text-danger mt-1" *ngIf="myForm.get('name')?.touched && myForm.get('name')?.invalid">
+          Name is required and should be 3-20 characters
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input type="number" class="form-control" placeholder="Enter product price" formControlName="price">
+        <div class="text-danger mt-1" *ngIf="myForm.get('price')?.touched && myForm.get('price')?.invalid">
+          Price is required and should be at least 10
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="text" class="form-control" placeholder="Enter quantity" formControlName="quantity">
+        <div class="text-danger mt-1" *ngIf="myForm.get('quantity')?.touched && myForm.get('quantity')?.invalid">
+          Quantity is required and should be 3-20 characters
+        </div>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn btn-primary w-100">Update Product</button>
+    </form>
+  </div>
+</div>

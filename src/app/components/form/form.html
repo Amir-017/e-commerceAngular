@@ -1,0 +1,39 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="width: 400px; border-radius: 10px;">
+
+    <h3 class="text-center mb-4">Register Form</h3>
+
+    <form  [formGroup]="myForm" (ngSubmit)="submit()">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" placeholder="Enter your name" formControlName="name">
+      </div>
+      @if(myForm.get('name')?.touched &&myForm.get('name')?.hasError('required')) {
+        <h1 class="text-danger" > your name is wrong</h1>
+
+      }@else{
+        <h1 class="text-danger" ></h1>
+
+      }
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" placeholder="Enter your email" formControlName="email">
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" placeholder="Enter your password" formControlName="password">
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn btn-primary w-100">
+        Register
+      </button>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container my-5">
+  <h2 class="mb-5 text-center text-primary">Products Dashboard</h2>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let product of products; let i = index">
+      <div class="card h-100 shadow border-0 rounded-4 hover-card">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title text-dark fw-bold">{{ product.name }}</h5>
+            <p class="card-text mb-1"><strong>Price:</strong> ${{ product.price }}</p>
+            <p class="card-text mb-1"><strong>Quantity:</strong> {{ product.quantity }}</p>
+            <p class="card-text mb-3">
+              <strong>In Stock:</strong>
+              <span [ngClass]="{'text-success': product.inStock, 'text-danger': !product.inStock}">
+                {{ product.inStock ? 'Yes' : 'No' }}
+              </span>
+            </p>
+          </div>
+
+          <div class="d-flex justify-content-between mt-3">
+            <button class="btn btn-outline-primary w-45" (click)="editProduct(product)" >
+              <i class="bi bi-pencil-square me-1"></i>Edit
+            </button>
+            <button class="btn btn-outline-danger w-45" (click)="deleteProduct(product._id)">
+              <i class="bi bi-trash me-1"></i>Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-success mb-3" [routerLink]="['/add-product']">
+      + Add Product
+    </button>
+  </div>
+</div>

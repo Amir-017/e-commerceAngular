@@ -1,0 +1,48 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="width: 400px; border-radius: 10px;">
+
+    <h3 class="text-center mb-4 text-primary">Add Product</h3>
+
+    <form [formGroup]="myForm" (ngSubmit)="submit()">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Product Name</label>
+        <input type="text" class="form-control" formControlName="name">
+        <div class="text-danger mt-1" *ngIf="myForm.get('name')?.touched && myForm.get('name')?.invalid">
+          Name must be 3-20 characters
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input type="number" class="form-control" formControlName="price">
+        <div class="text-danger mt-1" *ngIf="myForm.get('price')?.touched && myForm.get('price')?.invalid">
+          Price must be greater than 0
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" class="form-control" formControlName="quantity">
+        <div class="text-danger mt-1" *ngIf="myForm.get('quantity')?.touched && myForm.get('quantity')?.invalid">
+          Quantity is required
+        </div>
+      </div>
+
+      <!-- In Stock -->
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" formControlName="inStock">
+        <label class="form-check-label">In Stock</label>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn btn-success w-100">
+        Add Product
+      </button>
+
+    </form>
+  </div>
+</div>
